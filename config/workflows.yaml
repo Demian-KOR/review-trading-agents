@@ -1,0 +1,484 @@
+# =============================================================================
+# AI Trading System - Workflow Configurations
+# =============================================================================
+#
+# This file defines different analysis workflows with various layer and agent
+# combinations. Users can select predefined workflows or create custom ones.
+#
+# =============================================================================
+
+# Default layer configuration (used if not overridden)
+default_layer_config:
+  layer1:
+    enabled: true
+    agents:
+      fundamental_analyst: true
+      technical_analyst: true
+      sentiment_analyst: true
+      news_analyst: true
+      bull_researcher: true
+      bear_researcher: true
+      debate_manager: true
+      deep_research: false  # Only enabled on demand
+      risk_analyst: true
+
+  layer2:
+    enabled: true
+    mode: "full"  # Options: full, value_only, growth_only, custom
+    investors:
+      warren_buffett: true
+      charlie_munger: true
+      peter_lynch: true
+      benjamin_graham: true
+      philip_fisher: true
+      michael_burry: true
+      cathie_wood: true
+      bill_ackman: true
+      stanley_druckenmiller: true
+      mohnish_pabrai: true
+      rakesh_jhunjhunwala: true
+      aswath_damodaran: true
+    debate:
+      enabled: true
+      rounds: 3
+
+  layer3:
+    enabled: true
+    agents:
+      portfolio_manager: true
+      risk_manager: true
+      trader: true
+
+# =============================================================================
+# Predefined Workflows
+# =============================================================================
+
+workflows:
+
+  # ---------------------------------------------------------------------------
+  # COMPREHENSIVE - Full 3-layer analysis
+  # ---------------------------------------------------------------------------
+  comprehensive:
+    name: "Comprehensive Analysis"
+    description: "Full 3-layer analysis with all agents and legendary investors"
+    use_case: "Deep dive into a stock with maximum perspective"
+    estimated_time_seconds: 180
+
+    layer_config:
+      layer1:
+        enabled: true
+        agents:
+          fundamental_analyst: true
+          technical_analyst: true
+          sentiment_analyst: true
+          news_analyst: true
+          bull_researcher: true
+          bear_researcher: true
+          debate_manager: true
+          deep_research: false
+          risk_analyst: true
+
+      layer2:
+        enabled: true
+        mode: "full"
+        investors: all  # All 12 legendary investors
+        debate:
+          enabled: true
+          rounds: 3
+
+      layer3:
+        enabled: true
+        agents:
+          portfolio_manager: true
+          risk_manager: true
+          trader: true
+
+  # ---------------------------------------------------------------------------
+  # QUICK - Fast analysis without Layer 2
+  # ---------------------------------------------------------------------------
+  quick:
+    name: "Quick Analysis"
+    description: "Fast Layer 1 + Layer 3 analysis, skipping legendary investors"
+    use_case: "Rapid analysis when time is critical"
+    estimated_time_seconds: 45
+
+    layer_config:
+      layer1:
+        enabled: true
+        agents:
+          fundamental_analyst: true
+          technical_analyst: true
+          sentiment_analyst: true
+          news_analyst: false  # Skip for speed
+          bull_researcher: false  # Skip debate
+          bear_researcher: false
+          debate_manager: false
+          deep_research: false
+          risk_analyst: true
+
+      layer2:
+        enabled: false  # Disable Layer 2 entirely
+
+      layer3:
+        enabled: true
+        agents:
+          portfolio_manager: true
+          risk_manager: true
+          trader: true
+
+  # ---------------------------------------------------------------------------
+  # VALUE INVESTOR MODE - Only value-oriented investors
+  # ---------------------------------------------------------------------------
+  value_investor:
+    name: "Value Investor Mode"
+    description: "Analysis through the lens of value investing legends"
+    use_case: "Value-focused portfolio managers seeking deep value opportunities"
+    estimated_time_seconds: 120
+
+    layer_config:
+      layer1:
+        enabled: true
+        agents:
+          fundamental_analyst: true
+          technical_analyst: true
+          sentiment_analyst: false
+          news_analyst: true
+          bull_researcher: true
+          bear_researcher: true
+          debate_manager: true
+          deep_research: false
+          risk_analyst: true
+
+      layer2:
+        enabled: true
+        mode: "value_only"
+        investors:
+          warren_buffett: true
+          charlie_munger: true
+          benjamin_graham: true
+          michael_burry: true
+          mohnish_pabrai: true
+          aswath_damodaran: true
+          # Disable growth investors
+          peter_lynch: false
+          philip_fisher: false
+          cathie_wood: false
+          bill_ackman: false
+          stanley_druckenmiller: false
+          rakesh_jhunjhunwala: false
+        debate:
+          enabled: true
+          rounds: 2
+
+      layer3:
+        enabled: true
+        agents:
+          portfolio_manager: true
+          risk_manager: true
+          trader: true
+
+  # ---------------------------------------------------------------------------
+  # GROWTH INVESTOR MODE - Only growth-oriented investors
+  # ---------------------------------------------------------------------------
+  growth_investor:
+    name: "Growth Investor Mode"
+    description: "Focus on growth potential with growth investor perspectives"
+    use_case: "Growth-focused funds seeking high-growth opportunities"
+    estimated_time_seconds: 120
+
+    layer_config:
+      layer1:
+        enabled: true
+        agents:
+          fundamental_analyst: true
+          technical_analyst: true
+          sentiment_analyst: true
+          news_analyst: true
+          bull_researcher: true
+          bear_researcher: true
+          debate_manager: true
+          deep_research: false
+          risk_analyst: true
+
+      layer2:
+        enabled: true
+        mode: "growth_only"
+        investors:
+          peter_lynch: true
+          philip_fisher: true
+          cathie_wood: true
+          rakesh_jhunjhunwala: true
+          # Disable pure value investors
+          warren_buffett: false
+          charlie_munger: false
+          benjamin_graham: false
+          michael_burry: false
+          bill_ackman: false
+          stanley_druckenmiller: false
+          mohnish_pabrai: false
+          aswath_damodaran: false
+        debate:
+          enabled: true
+          rounds: 2
+
+      layer3:
+        enabled: true
+        agents:
+          portfolio_manager: true
+          risk_manager: true
+          trader: true
+
+  # ---------------------------------------------------------------------------
+  # INNOVATION FOCUS - Tech/innovation focused analysis
+  # ---------------------------------------------------------------------------
+  innovation_focus:
+    name: "Innovation Focus"
+    description: "Analysis for disruptive innovation and technology stocks"
+    use_case: "Evaluating cutting-edge technology and innovation plays"
+    estimated_time_seconds: 100
+
+    layer_config:
+      layer1:
+        enabled: true
+        agents:
+          fundamental_analyst: true
+          technical_analyst: true
+          sentiment_analyst: true
+          news_analyst: true
+          bull_researcher: true
+          bear_researcher: true
+          debate_manager: true
+          deep_research: true  # Enable for deep tech analysis
+          risk_analyst: true
+
+      layer2:
+        enabled: true
+        mode: "custom"
+        investors:
+          cathie_wood: true
+          philip_fisher: true
+          peter_lynch: true
+          bill_ackman: true
+          # Also include contrarian view
+          michael_burry: true
+          # Others disabled
+          warren_buffett: false
+          charlie_munger: false
+          benjamin_graham: false
+          stanley_druckenmiller: false
+          mohnish_pabrai: false
+          rakesh_jhunjhunwala: false
+          aswath_damodaran: false
+        debate:
+          enabled: true
+          rounds: 3
+
+      layer3:
+        enabled: true
+        agents:
+          portfolio_manager: true
+          risk_manager: true
+          trader: true
+
+  # ---------------------------------------------------------------------------
+  # CONTRARIAN - Contrarian/special situations analysis
+  # ---------------------------------------------------------------------------
+  contrarian:
+    name: "Contrarian Analysis"
+    description: "Focus on contrarian opportunities and special situations"
+    use_case: "Finding misunderstood or out-of-favor opportunities"
+    estimated_time_seconds: 150
+
+    layer_config:
+      layer1:
+        enabled: true
+        agents:
+          fundamental_analyst: true
+          technical_analyst: true
+          sentiment_analyst: true  # Important for contrarian
+          news_analyst: true
+          bull_researcher: true
+          bear_researcher: true
+          debate_manager: true
+          deep_research: true  # Deep dive needed
+          risk_analyst: true
+
+      layer2:
+        enabled: true
+        mode: "custom"
+        investors:
+          michael_burry: true
+          stanley_druckenmiller: true
+          bill_ackman: true
+          benjamin_graham: true
+          # Others
+          warren_buffett: false
+          charlie_munger: false
+          peter_lynch: false
+          philip_fisher: false
+          cathie_wood: false
+          mohnish_pabrai: false
+          rakesh_jhunjhunwala: false
+          aswath_damodaran: false
+        debate:
+          enabled: true
+          rounds: 2
+
+      layer3:
+        enabled: true
+        agents:
+          portfolio_manager: true
+          risk_manager: true
+          trader: true
+
+  # ---------------------------------------------------------------------------
+  # PORTFOLIO REBALANCING - Optimized for portfolio-level analysis
+  # ---------------------------------------------------------------------------
+  portfolio_rebalancing:
+    name: "Portfolio Rebalancing"
+    description: "Comprehensive analysis for portfolio-level decisions"
+    use_case: "Quarterly/annual portfolio rebalancing"
+    estimated_time_seconds: 300  # Longer for multiple stocks
+
+    layer_config:
+      layer1:
+        enabled: true
+        agents:
+          fundamental_analyst: true
+          technical_analyst: true
+          sentiment_analyst: true
+          news_analyst: true
+          bull_researcher: true
+          bear_researcher: true
+          debate_manager: true
+          deep_research: false  # Too slow for portfolio
+          risk_analyst: true  # Critical for portfolio
+
+      layer2:
+        enabled: true
+        mode: "full"
+        investors: all
+        debate:
+          enabled: true
+          rounds: 2  # Reduced for speed
+
+      layer3:
+        enabled: true
+        agents:
+          portfolio_manager: true  # Key decision maker
+          risk_manager: true       # Portfolio risk
+          trader: true
+
+  # ---------------------------------------------------------------------------
+  # RESEARCH ONLY - Deep research without trading decisions
+  # ---------------------------------------------------------------------------
+  research_only:
+    name: "Research Only"
+    description: "Deep research and analysis without trading recommendations"
+    use_case: "Academic research or deep investigation"
+    estimated_time_seconds: 200
+
+    layer_config:
+      layer1:
+        enabled: true
+        agents:
+          fundamental_analyst: true
+          technical_analyst: true
+          sentiment_analyst: true
+          news_analyst: true
+          bull_researcher: true
+          bear_researcher: true
+          debate_manager: true
+          deep_research: true  # Main focus
+          risk_analyst: true
+
+      layer2:
+        enabled: true
+        mode: "full"
+        investors: all
+        debate:
+          enabled: true
+          rounds: 3
+
+      layer3:
+        enabled: false  # No trading decisions
+
+# =============================================================================
+# Agent Configuration Presets
+# =============================================================================
+
+agent_presets:
+  minimal:
+    description: "Minimal set of agents for basic analysis"
+    layer1: [fundamental_analyst, risk_analyst]
+    layer2: []
+    layer3: [portfolio_manager]
+
+  balanced:
+    description: "Balanced set for comprehensive but efficient analysis"
+    layer1: [fundamental_analyst, technical_analyst, sentiment_analyst, risk_analyst]
+    layer2: [warren_buffett, peter_lynch, michael_burry, cathie_wood]
+    layer3: [portfolio_manager, risk_manager, trader]
+
+  maximum:
+    description: "All available agents"
+    layer1: all
+    layer2: all
+    layer3: all
+
+# =============================================================================
+# Execution Settings
+# =============================================================================
+
+execution:
+  # Parallel execution settings
+  max_concurrent_layer1_agents: 5
+  max_concurrent_layer2_investors: 6
+
+  # Timeouts (seconds)
+  layer1_agent_timeout: 60
+  layer2_investor_timeout: 90
+  layer3_agent_timeout: 45
+  deep_research_timeout: 300
+
+  # Retry settings
+  max_retries: 3
+  retry_delay_seconds: 5
+
+  # Caching
+  enable_caching: true
+  cache_ttl_seconds: 3600
+
+# =============================================================================
+# Notification Settings
+# =============================================================================
+
+notifications:
+  on_completion: true
+  on_failure: true
+  on_long_running: true  # If analysis takes > 2x estimated time
+
+  channels:
+    - email
+    - slack  # If configured
+
+# =============================================================================
+# Data Source Preferences by Workflow
+# =============================================================================
+
+data_source_preferences:
+  comprehensive:
+    priority: [refinitiv, bloomberg, openbb]
+    fallback_enabled: true
+
+  quick:
+    priority: [openbb, yfinance]  # Faster, free sources
+    fallback_enabled: true
+
+  value_investor:
+    priority: [refinitiv, bloomberg, openbb]  # Need quality fundamentals
+    fallback_enabled: true
+
+  growth_investor:
+    priority: [openbb, refinitiv, bloomberg]
+    fallback_enabled: true

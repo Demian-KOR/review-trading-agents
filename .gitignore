@@ -1,0 +1,207 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+poetry.lock
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+.project
+.pydevproject
+.settings/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Secrets and credentials
+secrets/
+credentials/
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+config/secrets.yaml
+config/credentials.json
+
+# Logs
+logs/
+*.log
+*.log.*
+log/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+db.sqlite3
+*.db-shm
+*.db-wal
+
+# Cache
+.cache/
+*.cache
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Testing
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+*.cover
+*.py,cover
+.hypothesis/
+coverage.xml
+*.coveragerc
+nosetests.xml
+test-results/
+junit.xml
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# Data files
+data/raw/
+data/processed/
+data/cache/
+*.csv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+
+# Model files
+models/saved/
+models/checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.pb
+*.onnx
+
+# Documentation builds
+docs/_build/
+docs/.doctrees/
+site/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# Trading specific
+trading_data/
+backtest_results/
+portfolio_snapshots/
+trade_history/
+market_data_cache/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Docker
+*.dockerignore
+docker-compose.override.yml
+
+# Monitoring & Profiling
+*.prof
+*.lprof
+*.pyprof
+.profiling/
+
+# API keys and tokens (extra safety)
+*_api_key*
+*_secret*
+*token*
+*credentials*
+
+# LangChain/LangSmith
+.langchain/
+langsmith/
+
+# Redis dumps
+dump.rdb
+
+# Artifacts
+artifacts/
+outputs/
+runs/
+
+# System files
+.Spotlight-V100
+.Trashes
+*.tar.gz
